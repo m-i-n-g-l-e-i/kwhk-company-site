@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kong Wing (H.K.) Engineering Limited | 港穎（香港）工程有限公司</title>
+    <style>
+        :root {
+            --primary-blue: #4A90E2; /* Matching the blue in your logo */
+            --logo-grey: #7B7B7B;
+            --accent-yellow: #D4AF37; /* Matching the 'engineering' text color */
+            --bg-light: #ffffff;
+        }
+
+        body {
+            font-family: 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+            margin: 0;
+            color: #333;
+            background-color: var(--bg-light);
+        }
+
+        /* Top Bar & Language Switcher */
+        .top-nav {
+            background: #222;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .top-nav button {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #444;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .top-nav button:hover {
+            color: white;
+            border-color: white;
+        }
+
+        /* Header & Logo Section */
+        header {
+            padding: 20px 5%;
+            text-align: center;
+            background: white;
+        }
+
+        .logo-container {
+            margin-bottom: 15px;
+        }
+
+        .logo-img {
+            max-height: 120px; /* Adjust size as needed */
+            width: auto;
+        }
+
+        .company-title {
+            margin: 0;
+            font-size: 24px;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Content */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            border: 1px solid #eee;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-bottom: 5px solid var(--accent-yellow);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            background: #f9f9f9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <button onclick="setLanguage('en')">English</button>
+        <button onclick="setLanguage('zh-HK')">繁體中文</button>
+        <button onclick="setLanguage('zh-CN')">简体中文</button>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Kong Wing Logo" class="logo-img" onerror="this.style.display='none'">
+            </div>
+        <h1 class="lang company-title" 
+            data-en="Kong Wing (H.K.) Engineering Limited" 
+            data-zh-HK="港穎（香港）工程有限公司" 
+            data-zh-CN="港颖（香港）工程有限公司">
+            港穎（香港）工程有限公司
+        </h1>
+    </header>
+
+    <section class="hero">
+        <h2 class="lang" 
+            data-en="Building the Future with Integrity" 
+            data-zh-HK="誠信鑄就未來" 
+            data-zh-CN="诚信铸就未来">
+            誠信鑄就未來
+        </h2>
+    </section>
+
+    <div class="container">
+        <h2 class="lang" data-en="Our Services" data-zh-HK="服務範圍" data-zh-CN="服务范围">服務範圍</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3 class="lang" data-en="Engineering" data-zh-HK="各類工程" data-zh-CN="各类工程">各類工程</h3>
+                <p class="lang" data-en="Civil, structural, and electrical engineering solutions." data-zh-HK="提供土木、結構及機電工程方案。" data-zh-CN="提供土木、结构及机电工程方案。">提供土木、結構及機電工程方案。</p>
+            </div>
+            <div class="service-card">
+                <h3 class="lang" data-en="Maintenance" data-zh-HK="維修保養" data-zh-CN="维修保养">維修保養</h3>
+                <p class="lang" data-en="Regular maintenance and emergency repair services." data-zh-HK="定期維護及緊急維修服務。" data-zh-CN="定期维护及紧急维修服务。">定期維護及緊急維修服務。</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="lang" data-en="© 2025 Kong Wing (H.K.) Engineering Limited. All Rights Reserved." 
+           data-zh-HK="© 2025 港穎（香港）工程有限公司。版權所有。" 
+           data-zh-CN="© 2025 港颖（香港）工程有限公司。版权所有。">
+           © 2025 港穎（香港）工程有限公司。版權所有。
+        </p>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('.lang');
+            elements.forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.textContent = text;
+            });
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        window.onload = () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'zh-HK';
+            setLanguage(savedLang);
+        };
+    </script>
+</body>
+</html>
